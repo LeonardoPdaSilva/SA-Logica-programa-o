@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA Lógica de programação</title>
+</head>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f5f3e3;
+    }
+
+    #header {
+        background-color: lightslategray;
+        color: white;
+        padding: 10px 0;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .conteudo {
+        padding: 20px;
+        max-width: 800px;
+        margin: auto;
+        background-color: white;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 10px;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 20px auto;
+    }
+
+    button {
+        background-color: lightslategray;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    button:hover {
+        background-color: slategray;
+    }
+
+    .exemplo {
+        text-align: center;
+    }
+</style>
+
+<body>
+
+    <div id="header">
+        <h1>SA Lógica de Programação</h1>
+    </div>
+
+    <div class="conteudo">
+        <h3>Variaveis e tipos de dados</h3>
+        <p>
+            Em JavaScript, usamos var, let e const para criar variáveis: var é antiga e tem escopo de função, let é moderna e tem escopo de bloco, e const também tem escopo de bloco, mas seu valor não pode mudar. Os principais tipos de dados são string (texto), number (números), boolean (verdadeiro ou falso), undefined (sem valor), null (valor nulo intencional), bigint (números muito grandes), symbol (identificadores únicos) e object, que inclui objetos, arrays e funções. Exemplos:
+        </p>
+
+        <img src="img/var.png" alt="">
+
+        <div class="exemplo">
+            <p>Exemplo prático:</p>
+            Digite seu nome <br><br>
+            <input type="text" id="nomeInput" placeholder="Seu nome aqui">
+            <br><br>
+            <button onclick="mostrarNome()">Enviar</button>
+        </div>
+    </div>
+
+    <div class="conteudo">
+        <h3>Arrays</h3>
+        <p>
+            Um array em JavaScript serve para armazenar vários valores dentro de uma única variável, organizando esses dados em uma lista estruturada. Ele facilita o trabalho quando precisamos lidar com várias informações relacionadas, já que permite adicionar, remover, acessar e modificar itens de forma simples. Em vez de criar várias variáveis separadas, o array concentra tudo em um só lugar, ajudando a manter o código mais claro, organizado e eficiente.
+        </p>
+
+        <img src="img/Captura de tela 2025-12-02 121617.png" alt="">
+
+        <div class="exemplo">
+            <p>Exemplo prático</p>
+            Digite um nome para adicionar à lista: <br><br>
+            <input type="text" id="arrayInput" placeholder="Ex: Léo">
+            <br><br>
+            <button onclick="adicionar()">Adicionar</button>
+
+            <p id="resultado"></p>
+        </div>
+    </div>
+
+            <!-- OPERADORES MATEMÁTICOS -->
+<div class="conteudo">
+    <h3>Operadores matemáticos</h3>
+    <p>
+        Os operadores matemáticos em JavaScript permitem realizar cálculos como soma, subtração, multiplicação, divisão e resto. 
+        Esses operadores são usados para manipular números em expressões e são fundamentais para lógica e processamento de dados.
+    </p>
+
+    <img src="./img/conta.png" alt="">
+
+    <div class="exemplo">
+        <p>Exemplo prático</p>
+        <input type="number" id="n1" placeholder="Número 1">
+        <input type="number" id="n2" placeholder="Número 2">
+        <br><br>
+        <button onclick="calcular()">Calcular</button>
+        <p id="resultadoCalc"></p>
+    </div>
+</div>
+
+<!-- OPERADORES RELACIONAIS -->
+<div class="conteudo">
+    <h3>Operadores relacionais</h3>
+    <p>
+        Os operadores relacionais comparam valores e retornam verdadeiro ou falso. 
+        Eles são usados para verificar igualdade, diferença ou grandeza entre valores e são essenciais para estruturas condicionais.
+    </p>
+
+    <img src="./img/logico.png" alt="">
+
+    <div class="exemplo">
+        <p>Exemplo prático</p>
+        <input type="number" id="rel1" placeholder="Valor 1">
+        <input type="number" id="rel2" placeholder="Valor 2">
+        <br><br>
+        <button onclick="comparar()">Comparar</button>
+        <p id="resultadoRel"></p>
+    </div>
+</div>
+
+<!-- OPERADORES LÓGICOS -->
+<div class="conteudo">
+    <h3>Operadores lógicos</h3>
+    <p>
+        Os operadores lógicos permitem combinar condições.  
+        Os mais usados são AND (&&), OR (||) e NOT (!).  
+        Eles ajudam a criar decisões mais complexas dentro do código.
+    </p>
+
+    <img src="img/aaaa.png" alt="">
+
+    <div class="exemplo">
+        <p>Exemplo prático</p>
+        <button onclick="testeLogico()">Testar Condições</button>
+        <p id="resultadoLogico"></p>
+    </div>
+</div>
+
+<!-- IF ELSE -->
+<div class="conteudo">
+    <h3>Estrutura Condicional IF/Else</h3>
+    <p>
+        A estrutura IF/Else permite executar blocos de código diferentes dependendo de uma condição verdadeira ou falsa. 
+        É uma das bases da lógica de programação e essencial para decisões no código.
+    </p>
+
+    <img src="img/ifelse.png" alt="">
+
+    <div class="exemplo">
+        <p>Exemplo prático</p>
+        <input type="number" id="idadeTeste" placeholder="Digite sua idade">
+        <br><br>
+        <button onclick="testarIdade()">Verificar</button>
+        <p id="resultadoIdade"></p>
+    </div>
+</div>
+
+<!-- SWITCH/CASE -->
+<div class="conteudo">
+    <h3>Estrutura de seleção Switch/Case</h3>
+    <p>
+        O Switch/Case é usado quando precisamos tomar decisões com base em vários valores possíveis. 
+        Ele funciona como uma alternativa mais limpa para vários IFs encadeados.
+    </p>
+
+    <img src="img/case.png" alt="">
+
+    <div class="exemplo">
+        <p>Exemplo prático</p>
+        <input id="diaSemana" placeholder="Digite um número de 1 a 7">
+        <br><br>
+        <button onclick="verDia()">Mostrar dia</button>
+        <p id="resultadoDia"></p>
+    </div>
+</div>
+
+<!-- WHILE -->
+<div class="conteudo">
+    <h3>Estrutura de Repetição While</h3>
+    <p>
+        O laço While repete um bloco de código enquanto uma condição for verdadeira. 
+        Ele é muito útil quando não sabemos exatamente quantas repetições serão necessárias.
+    </p>
+
+    <img src="img/while.png" alt="">
+
+    <div class="exemplo">
+        <p>Exemplo prático</p>
+        <button onclick="contarWhile()">Contar até 5</button>
+        <p id="resultadoWhile"></p>
+    </div>
+</div>
+
+<!-- FOR -->
+<div class="conteudo">
+    <h3>Estrutura de Repetição For</h3>
+    <p>
+        O laço For é usado quando sabemos exatamente quantas repetições queremos fazer. 
+        Ele é muito usado em arrays, listas e loops previsíveis.
+    </p>
+
+    <img src="img/for.png" alt="">
+
+    <div class="exemplo">
+        <p>Exemplo prático</p>
+        <button onclick="contarFor()">Contar até 10</button>
+        <p id="resultadoFor"></p>
+    </div>
+</div>
+
+<!-- DO WHILE -->
+<div class="conteudo">
+    <h3>Estrutura de Repetição Do/While</h3>
+    <p>
+        O Do/While executa o bloco pelo menos uma vez, mesmo que a condição seja falsa. 
+        Isso acontece porque a verificação acontece somente depois da execução.
+    </p>
+
+    <img src="img/do.png" alt="">
+
+    <div class="exemplo">
+        <p>Exemplo prático</p>
+        <button onclick="contarDoWhile()">Contar</button>
+        <p id="resultadoDoWhile"></p>
+    </div>
+</div>
+
+<!-- FOREACH -->
+<div class="conteudo">
+    <h3>Estrutura de Repetição ForEach</h3>
+    <p>
+        O ForEach percorre todos os elementos de um array, executando uma ação para cada um deles. 
+        Ele é uma forma mais simples e legível de trabalhar com listas.
+    </p>
+
+    <img src="img/foreach.png" alt="">
+
+    <div class="exemplo">
+        <p>Exemplo prático</p>
+        <button onclick="mostrarLista()">Mostrar lista de nomes</button>
+        <p id="resultadoForEach"></p>
+    </div>
+</div>
+
+<!-- FUNÇÕES -->
+<div class="conteudo">
+    <h3>Funções em JavaScript</h3>
+    <p>
+        Funções são blocos de código reutilizáveis que executam uma tarefa específica. 
+        Elas ajudam a organizar o código, evitar repetições e deixar tudo mais limpo e modular.
+    </p>
+
+    <img src="img/function.png" alt="">
+
+    <div class="exemplo">
+        <p>Exemplo prático</p>
+        <button onclick="dizerOla()">Clique aqui</button>
+        <p id="resultadoFuncao"></p>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+        function mostrarNome() {
+            const nome = document.getElementById("nomeInput").value;
+            const saudacao = document.createElement("p");
+            saudacao.textContent = `Olá ${nome}.`;
+            document.querySelector(".conteudo").appendChild(saudacao);
+        }
+
+        let nomes = [];
+
+        function adicionar() {
+            let nome = document.getElementById("arrayInput").value;
+            if (nome === "") return;
+
+            nomes.push(nome);
+            document.getElementById("resultado").innerText = nomes.join(", ");
+            document.getElementById("arrayInput").value = "";
+        }
+
+
+
+
+        function calcular() {
+    let a = Number(document.getElementById("n1").value);
+    let b = Number(document.getElementById("n2").value);
+
+    document.getElementById("resultadoCalc").innerText =
+        `Soma: ${a + b} | Subtração: ${a - b} | Multiplicação: ${a * b} | Divisão: ${a / b}`;
+}
+
+function comparar() {
+    let x = Number(document.getElementById("rel1").value);
+    let y = Number(document.getElementById("rel2").value);
+
+    document.getElementById("resultadoRel").innerText =
+        x > y ? "Valor 1 é maior" :
+        x < y ? "Valor 2 é maior" :
+        "Os valores são iguais";
+}
+
+function testeLogico() {
+    let resultado = (10 > 5 && 5 > 2) || false;
+    document.getElementById("resultadoLogico").innerText = "Resultado lógico: " + resultado;
+}
+
+function testarIdade() {
+    let idade = Number(document.getElementById("idadeTeste").value);
+
+    if (idade >= 18) {
+        document.getElementById("resultadoIdade").innerText = "Você é maior de idade.";
+    } else {
+        document.getElementById("resultadoIdade").innerText = "Você é menor de idade.";
+    }
+}
+
+function verDia() {
+    let dia = Number(document.getElementById("diaSemana").value);
+    let texto;
+
+    switch (dia) {
+        case 1: texto = "Domingo"; break;
+        case 2: texto = "Segunda"; break;
+        case 3: texto = "Terça"; break;
+        case 4: texto = "Quarta"; break;
+        case 5: texto = "Quinta"; break;
+        case 6: texto = "Sexta"; break;
+        case 7: texto = "Sábado"; break;
+        default: texto = "Número inválido";
+    }
+
+    document.getElementById("resultadoDia").innerText = texto;
+}
+
+function contarWhile() {
+    let i = 1;
+    let texto = "";
+
+    while (i <= 5) {
+        texto += i + " ";
+        i++;
+    }
+
+    document.getElementById("resultadoWhile").innerText = texto;
+}
+
+function contarFor() {
+    let texto = "";
+    for (let i = 1; i <= 10; i++) {
+        texto += i + " ";
+    }
+    document.getElementById("resultadoFor").innerText = texto;
+}
+
+function contarDoWhile() {
+    let i = 1;
+    let texto = "";
+
+    do {
+        texto += i + " ";
+        i++;
+    } while (i <= 5);
+
+    document.getElementById("resultadoDoWhile").innerText = texto;
+}
+
+function mostrarLista() {
+    const lista = ["Ana", "Bruno", "Carla", "Diego"];
+    let texto = "";
+
+    lista.forEach((nome) => {
+        texto += nome + " ";
+    });
+
+    document.getElementById("resultadoForEach").innerText = texto;
+}
+
+function dizerOla() {
+    document.getElementById("resultadoFuncao").innerText = "Olá! Você clicou na função.";
+}
+
+    </script>
+
+</body>
+</html>
+
